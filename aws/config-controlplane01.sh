@@ -109,6 +109,9 @@ sudo kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.
 sudo kubeadm token create --print-join-command
 kubeadm token create --print-join-command > /home/ubuntu/token.sh
 
+chmod 700 /home/ubuntu/.ssh
+chmod 600 /home/ubuntu/.ssh/authorized_keys
+
 # ------------------------------------------------------------------
 # Ingress Controller Install
 # ------------------------------------------------------------------
