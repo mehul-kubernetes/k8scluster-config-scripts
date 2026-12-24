@@ -1,55 +1,76 @@
 #!/bin/bash
 
-set -e
-
-# --------------------------------------------------
-# Generate SSH Key Pair
-# --------------------------------------------------
-
-sudo chown ubuntu:ubuntu /home/ubuntu
-sudo mkdir -p /home/ubuntu/.ssh
-sudo chown -R ubuntu:ubuntu /home/ubuntu/.ssh
-sudo chmod 700 /home/ubuntu/.ssh
-
-sudo ssh-keygen -t rsa -b 4096 -N "" \
-    -f /home/ubuntu/.ssh/node01 \
-    -q
-
-sudo ls -l /home/ubuntu/.ssh/node01*
-# --------------------------------------------------
-# Set SSH Key Permissions
-# --------------------------------------------------
-
-chmod 600 /home/ubuntu/.ssh/node01
-chmod 644 /home/ubuntu/.ssh/node01.pub
-
-# --------------------------------------------------
-# Start SSH Agent
-# --------------------------------------------------
-
-eval "$(ssh-agent -s)"
-
-ssh-add /home/ubuntu/.ssh/node01
-
-# --------------------------------------------------
-# Copy Public Key to Master Node
-# --------------------------------------------------
-
-sudo ssh-copy-id \
-    -i /home/ubuntu/.ssh/node01.pub \
-    -o StrictHostKeyChecking=no \
-    ubuntu@173.30.1.10
-
-# --------------------------------------------------
-# Copy Kubernetes Join Token Script from Master
-# --------------------------------------------------
-
-scp -i /home/ubuntu/.ssh/node01 \
+scp -i /home/ubuntu/k8s-cluster-keypair.pem \
     ubuntu@173.30.1.10:/home/ubuntu/token.sh \
-    /home/ubuntu/    
+    /home/ubuntu/
 
-# --------------------------------------------------
-# Execute Kubernetes Join Token Script
-# --------------------------------------------------
 
-bash /home/ubuntu/token.sh
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+# set -e
+
+# # --------------------------------------------------
+# # Generate SSH Key Pair
+# # --------------------------------------------------
+
+# sudo chown ubuntu:ubuntu /home/ubuntu
+# sudo mkdir -p /home/ubuntu/.ssh
+# sudo chown -R ubuntu:ubuntu /home/ubuntu/.ssh
+# sudo chmod 700 /home/ubuntu/.ssh
+
+# sudo ssh-keygen -t rsa -b 4096 -N "" \
+#     -f /home/ubuntu/.ssh/node01 \
+#     -q
+
+# sudo ls -l /home/ubuntu/.ssh/node01*
+# # --------------------------------------------------
+# # Set SSH Key Permissions
+# # --------------------------------------------------
+
+# sudo chmod 600 /home/ubuntu/.ssh/node01
+# sudo chmod 644 /home/ubuntu/.ssh/node01.pub
+
+# # --------------------------------------------------
+# # Start SSH Agent
+# # --------------------------------------------------
+
+# eval "$(ssh-agent -s)"
+
+# ssh-add /home/ubuntu/.ssh/node01
+
+# # --------------------------------------------------
+# # Copy Public Key to Master Node
+# # --------------------------------------------------
+
+# sudo ssh-copy-id \
+#     -i /home/ubuntu/.ssh/node01.pub \
+#     -o StrictHostKeyChecking=no \
+#     ubuntu@173.30.1.10
+
+# # --------------------------------------------------
+# # Copy Kubernetes Join Token Script from Master
+# # --------------------------------------------------
+
+# scp -i /home/ubuntu/.ssh/node01 \
+#     ubuntu@173.30.1.10:/home/ubuntu/token.sh \
+#     /home/ubuntu/    
+
+# # --------------------------------------------------
+# # Execute Kubernetes Join Token Script
+# # --------------------------------------------------
+
+# bash /home/ubuntu/token.sh
