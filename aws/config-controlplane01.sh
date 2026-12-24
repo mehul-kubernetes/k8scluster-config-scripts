@@ -90,6 +90,14 @@ sudo cp /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 # ------------------------------------------------------------------
+# Configure kubectl for myadmin
+# ------------------------------------------------------------------
+sudo mkdir -p /home/ubuntu/.kube
+sudo cp -f /etc/kubernetes/admin.conf /home/ubuntu/.kube/config
+sudo chown -R ubuntu:ubuntu /home/ubuntu/.kube
+sudo chmod 600 /home/ubuntu/.kube/config
+
+# ------------------------------------------------------------------
 # Install Calico Network Plugin
 # ------------------------------------------------------------------
 sudo kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
