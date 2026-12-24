@@ -1,11 +1,11 @@
 #!/bin/bash
+chmod 400 "k8s-cluster-keypair.pem"
 
 scp -i /home/ubuntu/k8s-cluster-keypair.pem \
     ubuntu@173.30.1.10:/home/ubuntu/token.sh \
     /home/ubuntu/
 
-
-
+bash /home/ubuntu/token.sh
 
     
 
