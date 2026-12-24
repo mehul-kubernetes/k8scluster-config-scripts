@@ -90,7 +90,7 @@ sudo cp /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 # ------------------------------------------------------------------
-# Configure kubectl for myadmin
+# Configure kubectl for ubuntu
 # ------------------------------------------------------------------
 sudo mkdir -p /home/ubuntu/.kube
 sudo cp -f /etc/kubernetes/admin.conf /home/ubuntu/.kube/config
