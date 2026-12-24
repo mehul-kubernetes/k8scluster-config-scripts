@@ -27,12 +27,13 @@ backend kubernetes-masters
     server master1 173.30.1.11:6443 check
     server master2 173.30.1.12:6443 check
     server master3 173.30.1.13:6443 check
+EOF
+
 sudo haproxy -c -f /etc/haproxy/haproxy.cfg
 sudo systemctl enable --now haproxy
 sudo systemctl restart haproxy
 sudo systemctl is-active haproxy
 sudo ss -lntp | grep 6443
-EOF
 
 nc -zv -w 2 173.30.1.11 6443
 nc -zv -w 2 173.30.1.12 6443
