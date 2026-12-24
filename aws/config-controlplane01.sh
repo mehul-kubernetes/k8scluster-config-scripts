@@ -2,7 +2,7 @@
 set -e
 
 echo "🔷═══════════════════════════════════════════════════════🔷"
-echo "☸️  Kubernetes Masternode01 Setup Started 🚀"
+echo "☸️  Kubernetes Controlplane01 Setup Started 🚀"
 echo "🔷═══════════════════════════════════════════════════════🔷"
 
 # ------------------------------------------------------------------
@@ -11,7 +11,7 @@ echo "🔷═══════════════════════�
 sudo apt-get update -y
 sudo apt-get upgrade -y
 sudo apt-get install net-tools -y
-sudo hostnamectl set-hostname masternode01
+sudo hostnamectl set-hostname controlplane01
 sudo snap install etcd
 sudo apt install etcd-client
 
@@ -99,7 +99,7 @@ sudo kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.
 # Generate Worker Join Command
 # ------------------------------------------------------------------
 sudo kubeadm token create --print-join-command
-kubeadm token create --print-join-command > /home/myadmin/token.sh
+kubeadm token create --print-join-command > /home/ubuntu/token.sh
 
 # ------------------------------------------------------------------
 # Ingress Controller Install
@@ -107,5 +107,5 @@ kubeadm token create --print-join-command > /home/myadmin/token.sh
 #sudo kubectl apply -f https://raw.githubusercontent.com/mehul-kubernetes/k8scluster/refs/heads/main/Ingress/nginx/controller/ingress-controller-nodeport-azure-deploy.yaml
 
 echo "🎉═══════════════════════════════════════════════════════🎉"
-echo "✅ Kubernetes Masternode01 Setup Completed Successfully ☸️"
+echo "✅ Kubernetes Controlplane01 Setup Completed Successfully ☸️"
 echo "🎉═══════════════════════════════════════════════════════🎉"

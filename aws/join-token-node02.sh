@@ -9,7 +9,7 @@ mkdir -p /home/ubuntu/.ssh
 chmod 700 /home/ubuntu/.ssh
 
 ssh-keygen -t rsa -N "" \
-    -f /home/ubuntu/.ssh/workernode02 \
+    -f /home/ubuntu/.ssh/node02 \
     -q
 
 # --------------------------------------------------
@@ -18,14 +18,14 @@ ssh-keygen -t rsa -N "" \
 
 eval "$(ssh-agent -s)"
 
-ssh-add /home/ubuntu/.ssh/workernode02
+ssh-add /home/ubuntu/.ssh/node02
 
 # --------------------------------------------------
 # Copy Public Key to Master Node
 # --------------------------------------------------
 
 ssh-copy-id \
-    -i /home/ubuntu/.ssh/workernode02.pub \
+    -i /home/ubuntu/.ssh/node02.pub \
     -o StrictHostKeyChecking=no \
     ubuntu@172.30.1.10
 
