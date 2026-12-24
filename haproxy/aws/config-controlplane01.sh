@@ -77,48 +77,43 @@ sudo systemctl daemon-reload
 sudo systemctl start kubelet
 sudo systemctl enable kubelet.service
 
-# ------------------------------------------------------------------
-# Initialize Cluster (Run Only Once)
-# ------------------------------------------------------------------
-sudo kubeadm init \\
-  --control-plane-endpoint "173.30.1.10:6443" \\
-  --apiserver-advertise-address "173.30.1.1" \\
-  --pod-network-cidr "10.244.0.0/16" \\
-  --upload-certs 
+# # ------------------------------------------------------------------
+# # Initialize Cluster (Run Only Once)
+# # ------------------------------------------------------------------
+# sudo kubeadm init \\
+#   --control-plane-endpoint "173.30.1.10:6443" \\
+#   --apiserver-advertise-address "173.30.1.1" \\
+#   --pod-network-cidr "10.244.0.0/16" \\
+#   --upload-certs 
 
-# ------------------------------------------------------------------
-# Configure kubectl for ROOT
-# ------------------------------------------------------------------
-sudo mkdir -p $HOME/.kube	
-sudo cp /etc/kubernetes/admin.conf $HOME/.kube/config
-sudo chown $(id -u):$(id -g) $HOME/.kube/config
-kubectl get nodes -o wide
-grep 'server:' "$HOME/.kube/config"
+# # ------------------------------------------------------------------
+# # Configure kubectl for ROOT
+# # ------------------------------------------------------------------
+# sudo mkdir -p $HOME/.kube	
+# sudo cp /etc/kubernetes/admin.conf $HOME/.kube/config
+# sudo chown $(id -u):$(id -g) $HOME/.kube/config
+# kubectl get nodes -o wide
+# grep 'server:' "$HOME/.kube/config"
 
-# ------------------------------------------------------------------
-# Configure kubectl for ubuntu
-# ------------------------------------------------------------------
-# sudo mkdir -p /home/ubuntu/.kube
-# sudo cp -f /etc/kubernetes/admin.conf /home/ubuntu/.kube/config
-# sudo chown -R ubuntu:ubuntu /home/ubuntu/.kube
-# sudo chmod 600 /home/ubuntu/.kube/config
+# # ------------------------------------------------------------------
+# # Configure kubectl for ubuntu
+# # ------------------------------------------------------------------
+# # sudo mkdir -p /home/ubuntu/.kube
+# # sudo cp -f /etc/kubernetes/admin.conf /home/ubuntu/.kube/config
+# # sudo chown -R ubuntu:ubuntu /home/ubuntu/.kube
+# # sudo chmod 600 /home/ubuntu/.kube/config
 
-# ------------------------------------------------------------------
-# Install Calico Network Plugin
-# ------------------------------------------------------------------
-sudo kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+# # ------------------------------------------------------------------
+# # Install Calico Network Plugin
+# # ------------------------------------------------------------------
+# sudo kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 
-# ------------------------------------------------------------------
-# Generate Worker Join Command
-# ------------------------------------------------------------------
-sudo kubeadm token create --print-join-command
-kubeadm token create --print-join-command > /home/ubuntu/token.sh
-sudo kubeadm init phase upload-certs --upload-certs
-
-# ------------------------------------------------------------------
-# Ingress Controller Install
-# ------------------------------------------------------------------
-#sudo kubectl apply -f https://raw.githubusercontent.com/mehul-kubernetes/k8scluster/refs/heads/main/Ingress/nginx/controller/ingress-controller-nodeport-azure-deploy.yaml
+# # ------------------------------------------------------------------
+# # Generate Worker Join Command
+# # ------------------------------------------------------------------
+# sudo kubeadm token create --print-join-command
+# kubeadm token create --print-join-command > /home/ubuntu/token.sh
+# sudo kubeadm init phase upload-certs --upload-certs
 
 echo "🎉═══════════════════════════════════════════════════════🎉"
 echo "✅ Kubernetes Controlplane01 Setup Completed Successfully ☸️"
