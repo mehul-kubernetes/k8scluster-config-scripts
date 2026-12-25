@@ -39,3 +39,23 @@ Port	Protocol	Source
 2380	TCP	Control-plane security group
 6443	TCP	HAProxy / required API clients
 10250	TCP	Required cluster nodes
+
+## Etcd Membership check
+
+sudo crictl --runtime-endpoint unix:///run/containerd/containerd.sock exec \
+$(sudo crictl --runtime-endpoint unix:///run/containerd/containerd.sock ps --name etcd -q | head -1) \
+etcdctl \
+--endpoints=https://127.0.0.1:2379 \
+--cacert=/etc/kubernetes/pki/etcd/ca.crt \
+--cert=/etc/kubernetes/pki/etcd/healthcheck-client.crt \
+--key=/etc/kubernetes/pki/etcd/healthcheck-client.key \
+member list -w table
+
+sudo crictl --runtime-endpoint unix:///run/containerd/containerd.sock exec \
+$(sudo crictl --runtime-endpoint unix:///run/containerd/containerd.sock ps --name etcd -q | head -1) \
+etcdctl \
+--endpoints=https://173.30.1.11:2379,https://173.30.1.12:2379,https://173.30.1.13:2379 \
+--cacert=/etc/kubernetes/pki/etcd/ca.crt \
+--cert=/etc/kubernetes/pki/etcd/healthcheck-client.crt \
+--key=/etc/kubernetes/pki/etcd/healthcheck-client.key \
+endpoint health
