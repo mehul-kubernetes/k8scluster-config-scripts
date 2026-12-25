@@ -124,7 +124,6 @@ if [ -z "$CERTIFICATE_KEY" ]; then
 fi
 
 sudo tee "$JOIN_FILE" > /dev/null <<EOF
-#!/bin/bash
 sudo ${JOIN_COMMAND} \
   --control-plane \
   --certificate-key ${CERTIFICATE_KEY} \
