@@ -10,4 +10,4 @@ sudo scp \
     ubuntu@173.30.1.10:/home/ubuntu/join-node-token.sh \
     /home/ubuntu/
 
-sudo bash /home/ubuntu/join-node-token.sh
+sudo bash /home/ubuntu/join-controlplane-token.sh
