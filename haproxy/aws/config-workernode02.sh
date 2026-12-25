@@ -2,7 +2,7 @@
 set -e
 
 echo "🔷═══════════════════════════════════════════════════════🔷"
-echo "☸️  Kubernetes Node02 Setup Started 🚀"
+echo "☸️  Kubernetes WorkerNode02 Setup Started 🚀"
 echo "🔷═══════════════════════════════════════════════════════🔷"
 
 # ------------------------------------------------------------------
@@ -85,5 +85,5 @@ sudo systemctl start kubelet
 sudo systemctl enable kubelet.service
 
 echo "🎉═══════════════════════════════════════════════════════🎉"
-echo "✅ Kubernetes Node02 Setup Completed Successfully ☸️"
+echo "✅ Kubernetes WorkerNode02 Setup Completed Successfully ☸️"
 echo "🎉═══════════════════════════════════════════════════════🎉"
