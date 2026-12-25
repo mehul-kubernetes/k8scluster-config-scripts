@@ -12,7 +12,7 @@ echo "🔷═══════════════════════�
 sudo apt-get update -y
 sudo apt-get upgrade -y 
 sudo apt-get install net-tools -y
-sudo hostnamectl set-hostname node02
+sudo hostnamectl set-hostname workernode02
 
 # ------------------------------------------------------------------
 # Disable Swap

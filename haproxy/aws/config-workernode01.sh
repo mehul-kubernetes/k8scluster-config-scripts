@@ -2,7 +2,7 @@
 set -e
 
 echo "🔷═══════════════════════════════════════════════════════🔷"
-echo "☸️  Kubernetes Node01 Setup Started 🚀"
+echo "☸️  Kubernetes Worker Node01 Setup Started 🚀"
 echo "🔷═══════════════════════════════════════════════════════🔷"
 
 # ------------------------------------------------------------------
@@ -12,7 +12,7 @@ echo "🔷═══════════════════════�
 sudo apt-get update -y
 sudo apt-get upgrade -y
 sudo apt-get install net-tools -y
-sudo hostnamectl set-hostname node01
+sudo hostnamectl set-hostname woerkernode01
 
 # ------------------------------------------------------------------
 # Disable Swap
@@ -85,5 +85,5 @@ sudo systemctl start kubelet
 sudo systemctl enable kubelet.service
 
 echo "🎉═══════════════════════════════════════════════════════🎉"
-echo "✅ Kubernetes Node01 Setup Completed Successfully ☸️"
+echo "✅ Kubernetes WorkerNode01 Setup Completed Successfully ☸️"
 echo "🎉═══════════════════════════════════════════════════════🎉"

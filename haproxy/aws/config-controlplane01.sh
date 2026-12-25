@@ -109,7 +109,7 @@ sudo chmod 600 /home/ubuntu/.kube/config
 sudo kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 
 # ------------------------------------------------------------------
-# Generate controlplane Join Command
+# Generate Controlplane Node Join Token
 # ------------------------------------------------------------------
 
 JOIN_FILE="/home/ubuntu/join-controlplane-token.sh"
@@ -135,7 +135,7 @@ echo "Control-plane join command saved successfully:"
 cat "$JOIN_FILE"
 
 # ------------------------------------------------------------------
-# Generate Worker Join Command
+# Generate Worker Node Token
 # ------------------------------------------------------------------
 sudo kubeadm token create --print-join-command
 kubeadm token create --print-join-command > /home/ubuntu/join-node-token.sh
