@@ -107,7 +107,7 @@ sudo kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.
 # Generate Worker Join Command
 # ------------------------------------------------------------------
 sudo kubeadm token create --print-join-command
-kubeadm token create --print-join-command > /home/ubuntu/token.sh
+kubeadm token create --print-join-command > /home/ubuntu/join-node-token.sh
 
 # ------------------------------------------------------------------
 # Ingress Controller Install
