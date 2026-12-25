@@ -10,7 +10,7 @@ sudo scp \
     ubuntu@173.30.1.10:/home/ubuntu/join-controlplane-token.sh \
     /home/ubuntu/
 
-sudo cat <<EOF | sudo tee /home/ubuntu/join-controlplane-token.sh
+sudo cat <<EOF | sudo tee -a /home/ubuntu/join-controlplane-token.sh
 --apiserver-advertise-address 173.30.1.13
 EOF
 
