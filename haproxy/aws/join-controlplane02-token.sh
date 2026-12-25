@@ -15,3 +15,7 @@ sudo cat <<EOF | sudo tee -a /home/ubuntu/join-controlplane-token.sh
 EOF
 
 sudo bash /home/ubuntu/join-controlplane-token.sh
+
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config

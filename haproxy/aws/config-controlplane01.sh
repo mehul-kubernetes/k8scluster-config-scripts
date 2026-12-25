@@ -125,9 +125,9 @@ fi
 
 sudo tee "$JOIN_FILE" > /dev/null <<EOF
 #!/bin/bash
-sudo ${JOIN_COMMAND} \\
-  --control-plane \\
-  --certificate-key ${CERTIFICATE_KEY}
+sudo ${JOIN_COMMAND} \
+  --control-plane \
+  --certificate-key ${CERTIFICATE_KEY} \
 EOF
 
 sudo chmod +x "$JOIN_FILE"
