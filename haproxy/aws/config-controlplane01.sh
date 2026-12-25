@@ -82,7 +82,7 @@ sudo systemctl enable kubelet.service
 # # ------------------------------------------------------------------
 sudo kubeadm init \
   --control-plane-endpoint "173.30.1.10:6443" \
-  --apiserver-advertise-address "173.30.1.1" \
+  --apiserver-advertise-address "173.30.1.11" \
   --pod-network-cidr "10.244.0.0/16" \
   --upload-certs 
 
@@ -112,7 +112,7 @@ sudo kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/down
 # Generate controlplane Join Command
 # ------------------------------------------------------------------
 sudo kubeadm token create --print-join-command
-kubeadm token create --print-join-command > /home/ubuntu/join-node-token.sh
+kubeadm token create --print-join-command > /home/ubuntu/join-controlplane-token.sh
 sudo kubeadm init phase upload-certs --upload-certs > /home/ubuntu/certificate.sh
 
 
