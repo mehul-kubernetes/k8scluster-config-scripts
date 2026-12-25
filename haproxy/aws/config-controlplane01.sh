@@ -124,6 +124,7 @@ if [ -z "$CERTIFICATE_KEY" ]; then
 fi
 
 sudo tee "$JOIN_FILE" > /dev/null <<EOF
+#!/bin/bash
 sudo ${JOIN_COMMAND} \\
   --control-plane \\
   --certificate-key ${CERTIFICATE_KEY}
@@ -138,7 +139,7 @@ cat "$JOIN_FILE"
 # Generate Worker Node Token
 # ------------------------------------------------------------------
 sudo kubeadm token create --print-join-command
-kubeadm token create --print-join-command > /home/ubuntu/join-node-token.sh
+kubeadm token create --print-join-command > /home/ubuntu/join-workernode-token.sh
 
 echo "🎉═══════════════════════════════════════════════════════🎉"
 echo "✅ Kubernetes Controlplane01 Setup Completed Successfully ☸️"

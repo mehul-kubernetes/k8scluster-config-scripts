@@ -7,7 +7,7 @@ sudo scp \
     -i /home/ubuntu/k8s-cluster-keypair.pem \
     -o StrictHostKeyChecking=no \
     -o UserKnownHostsFile=/dev/null \
-    ubuntu@173.30.1.10:/home/ubuntu/join-controlplane-token.sh \
+    ubuntu@173.30.1.11:/home/ubuntu/join-controlplane-token.sh \
     /home/ubuntu/
 
 sudo cat <<EOF | sudo tee -a /home/ubuntu/join-controlplane-token.sh
