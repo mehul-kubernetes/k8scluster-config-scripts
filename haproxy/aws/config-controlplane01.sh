@@ -98,10 +98,10 @@ grep 'server:' "$HOME/.kube/config"
 # ------------------------------------------------------------------
 # Configure kubectl for ubuntu
 # ------------------------------------------------------------------
-# sudo mkdir -p /home/ubuntu/.kube
-# sudo cp -f /etc/kubernetes/admin.conf /home/ubuntu/.kube/config
-# sudo chown -R ubuntu:ubuntu /home/ubuntu/.kube
-# sudo chmod 600 /home/ubuntu/.kube/config
+sudo mkdir -p /home/ubuntu/.kube
+sudo cp -f /etc/kubernetes/admin.conf /home/ubuntu/.kube/config
+sudo chown -R ubuntu:ubuntu /home/ubuntu/.kube
+sudo chmod 600 /home/ubuntu/.kube/config
 
 # ------------------------------------------------------------------
 # Install Calico Network Plugin
@@ -111,7 +111,6 @@ sudo kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/down
 # ------------------------------------------------------------------
 # Generate controlplane Join Command
 # ------------------------------------------------------------------
-sudo kubeadm token create --print-join-command
 kubeadm token create --print-join-command > /home/ubuntu/join-controlplane-token.sh
 sudo kubeadm init phase upload-certs --upload-certs > /home/ubuntu/certificate.sh
 
