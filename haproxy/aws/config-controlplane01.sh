@@ -113,24 +113,18 @@ sudo kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/down
 # ------------------------------------------------------------------
 
 JOIN_FILE="/home/ubuntu/join-controlplane-token.sh"
-
 JOIN_COMMAND=$(sudo kubeadm token create --print-join-command)
-
 CERTIFICATE_KEY=$(sudo kubeadm init phase upload-certs --upload-certs 2>&1 | grep -E '^[a-f0-9]{64}$' | tail -1)
-
 if [ -z "$CERTIFICATE_KEY" ]; then
     echo "ERROR: Failed to generate certificate key."
     exit 1
 fi
-
 sudo tee "$JOIN_FILE" > /dev/null <<EOF
-sudo ${JOIN_COMMAND} \
-  --control-plane \
-  --certificate-key ${CERTIFICATE_KEY} \
+sudo ${JOIN_COMMAND} \\
+  --control-plane \\
+  --certificate-key ${CERTIFICATE_KEY} \\
 EOF
-
 sudo chmod +x "$JOIN_FILE"
-
 echo "Control-plane join command saved successfully:"
 cat "$JOIN_FILE"
 
