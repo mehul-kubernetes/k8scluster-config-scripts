@@ -112,7 +112,7 @@ sudo kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/down
 # Generate Worker Join Command
 # ------------------------------------------------------------------
 sudo kubeadm token create --print-join-command
-kubeadm token create --print-join-command > /home/ubuntu/token.sh
+kubeadm token create --print-join-command > /home/ubuntu/join-node-token.sh
 sudo kubeadm init phase upload-certs --upload-certs > /home/ubuntu/certificate.sh
 
 echo "🎉═══════════════════════════════════════════════════════🎉"
