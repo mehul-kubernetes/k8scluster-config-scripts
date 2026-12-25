@@ -109,11 +109,18 @@ grep 'server:' "$HOME/.kube/config"
 sudo kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 
 # ------------------------------------------------------------------
-# Generate Worker Join Command
+# Generate controlplane Join Command
 # ------------------------------------------------------------------
 sudo kubeadm token create --print-join-command
 kubeadm token create --print-join-command > /home/ubuntu/join-node-token.sh
 sudo kubeadm init phase upload-certs --upload-certs > /home/ubuntu/certificate.sh
+
+
+# ------------------------------------------------------------------
+# Generate Worker Join Command
+# ------------------------------------------------------------------
+sudo kubeadm token create --print-join-command
+kubeadm token create --print-join-command > /home/ubuntu/join-node-token.sh
 
 echo "🎉═══════════════════════════════════════════════════════🎉"
 echo "✅ Kubernetes Controlplane01 Setup Completed Successfully ☸️"
