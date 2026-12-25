@@ -80,10 +80,10 @@ sudo systemctl enable kubelet.service
 # # ------------------------------------------------------------------
 # # Initialize Cluster (Run Only Once)
 # # ------------------------------------------------------------------
-sudo kubeadm init \\
-  --control-plane-endpoint "173.30.1.10:6443" \\
-  --apiserver-advertise-address "173.30.1.1" \\
-  --pod-network-cidr "10.244.0.0/16" \\
+sudo kubeadm init \
+  --control-plane-endpoint "173.30.1.10:6443" \
+  --apiserver-advertise-address "173.30.1.1" \
+  --pod-network-cidr "10.244.0.0/16" \
   --upload-certs 
 
 # ------------------------------------------------------------------

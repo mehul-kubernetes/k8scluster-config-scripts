@@ -11,7 +11,7 @@ echo "🔷═══════════════════════�
 sudo apt-get update -y
 sudo apt-get upgrade -y
 sudo apt-get install net-tools -y
-sudo hostnamectl set-hostname controlplane01
+sudo hostnamectl set-hostname controlplane02
 sudo snap install etcd
 sudo apt install etcd-client
 
