@@ -138,6 +138,7 @@ cat "$JOIN_FILE"
 # Generate Worker Node Token
 # ------------------------------------------------------------------
 sudo kubeadm token create --print-join-command
+
 kubeadm token create --print-join-command > /home/ubuntu/join-workernode-token.sh
 
 echo "🎉═══════════════════════════════════════════════════════🎉"
